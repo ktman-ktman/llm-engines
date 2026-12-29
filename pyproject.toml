@@ -1,0 +1,23 @@
+[project]
+name = "llm-engines"
+version = "0.1.0"
+description = "Build local LLM inference engines from source for an RTX 3060"
+requires-python = ">=3.12"
+# 版はここで完全に固定する（uv.lock は取得元の URL が環境ごとに変わるため管理しない）
+dependencies = [
+  "cmake==4.5.2",
+  "ninja==1.13.2",
+  "nvidia-cublas==13.0.2.14",
+  "nvidia-cuda-cccl==13.0.85",
+  "nvidia-cuda-crt==13.0.88",
+  "nvidia-cuda-nvcc==13.0.88",
+  "nvidia-cuda-runtime==13.0.96",
+  "nvidia-nvml-dev==13.0.87",
+  "nvidia-nvvm==13.0.88",
+]
+
+[tool.uv]
+package = false
+# Python 本体を外部から取りに行かず、入っているものを使う
+python-downloads = "never"
+environments = ["sys_platform == 'linux'"]
