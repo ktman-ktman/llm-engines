@@ -48,6 +48,19 @@ export UV_DEFAULT_INDEX=https://<ミラー>/simple
 
 Qwen4 の `exe` が `strata-q4-lite` の場合は、設定の移行が必要なので差し替えない。
 
+### Glimmer 1.5 系のモデルを追加する
+
+動いている設定を元に、トークナイザー、JSON、起動スクリプトをまとめて作る。
+トークナイザーは GGUF から取り出すので、ダウンロードは発生しない。元の設定は変えない。
+
+```bash
+./add-glimmer.py MODEL.gguf --from /path/to/strata-<動いているもの>.json --name ora-2.5bpw
+./add-glimmer.py MODEL.gguf --from /path/to/strata-<動いているもの>.json --name ora-2.5bpw-dflash \
+  --draft DFLASH.gguf
+```
+
+`--ctx`、`--kv`、`--draft-k` で調整できる。使えるのは Glimmer 1.5 系の GGUF だけ。
+
 ## llama.cpp で使う
 
 ```bash
