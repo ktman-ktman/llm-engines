@@ -69,6 +69,15 @@ Qwen4 の `exe` が `strata-q4-lite` の場合は、設定の移行が必要な�
 CTX=65536 ./run-llama.sh /path/to/model.gguf
 ```
 
+Glimmer 1.5 で DFlash を使う場合:
+
+```bash
+CTX=32768 ./run-llama.sh MODEL.gguf \
+  -md DFLASH.gguf --spec-type draft-dflash --spec-draft-n-max 4 -ngld 999
+```
+
+12GB では VRAM がぎりぎりなので、`CTX` は小さい値から上げていく。
+
 ## 12GB で比べる Glimmer 1.5
 
 すべて画像なし。同じタスクで、所要時間とテストの通過率を比べる。
