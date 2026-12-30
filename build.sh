@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 使い方: ./build.sh glimmer|strata|nemochonk|llama|all ...
+# 使い方: ./build.sh glimmer|strata|qwen4|nemochonk|llama|all ...
 #   JOBS=2      並列数（既定 4。メモリ不足で落ちるときは下げる）
 #   CUDA_ARCH=86  GPU の世代（既定 86 = RTX 30 シリーズ）
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/scripts/common.sh"
 
 [ $# -gt 0 ] || { sed -n '2,4s/^# \{0,1\}//p' "$0"; exit 1; }
-[ "$1" = all ] && set -- glimmer strata nemochonk llama
+[ "$1" = all ] && set -- glimmer strata qwen4 nemochonk llama
 
 T=$(cuda_root)
 [ -e "$T/lib64" ] || die "CUDA のリンクがありません。./setup.sh を実行してください"
@@ -27,6 +27,10 @@ for t in "$@"; do
     glimmer)   build glimmer src/Strata/engine/src/glimmer strata-glimmer ;;
     strata)    build strata src/Strata/engine strata \
                  -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF ;;
+    # 同じソースを Qwen4-35B-A3B の形でコンパイルする（上の strata では動かない）
+    qwen4)     build qwen4 src/Strata/engine strata \
+                 -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF \
+                 -DSTRATA_GEOMETRY=q4_lite -DSTRATA_WINDOW_MAX_T=128 ;;
     nemochonk) build nemochonk src/Strata/engine/src/nemochonk strata-nemochonk ;;
     llama)     libcuda=$(find_libcuda)
                build llama src/llama.cpp llama-server \

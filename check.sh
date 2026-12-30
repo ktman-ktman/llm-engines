@@ -6,7 +6,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/scripts/common.sh"
 T=$(cuda_root)
 export LD_LIBRARY_PATH="$T/lib:/usr/lib/wsl/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 status=0
-for exe in build/glimmer/strata-glimmer build/strata/strata \
+for exe in build/glimmer/strata-glimmer build/strata/strata build/qwen4/strata \
            build/nemochonk/strata-nemochonk build/llama/bin/llama-server; do
   if [ ! -x "$exe" ]; then echo "[未ビルド] $exe"; continue; fi
   if out=$("./$exe" --version 2>&1); then

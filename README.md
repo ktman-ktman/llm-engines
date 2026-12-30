@@ -6,7 +6,8 @@
 | ターゲット | できるもの | 対象モデル |
 |---|---|---|
 | `glimmer` | `strata-glimmer` | Muse Glimmer 1.5 |
-| `strata` | `strata` | Qwen4-35B-A3B、Qwen3.8-Flash-Next |
+| `strata` | `build/strata/strata` | Qwen3.8-Flash-Next |
+| `qwen4` | `build/qwen4/strata` | Qwen4-35B-A3B |
 | `nemochonk` | `strata-nemochonk` | NemoChonk Nano |
 | `llama` | `llama-server` | 上記以外、切り分け用 |
 
@@ -96,6 +97,6 @@ build/glimmer/strata-glimmer --model MODEL.gguf \
 
 | 項目 | 状況 |
 |---|---|
-| 4 ターゲットのビルドと `--version`（Linux aarch64） | 確認済み |
+| 5 ターゲットのビルドと `--version`（Linux aarch64） | 確認済み |
 | WSL2 x86_64 でのビルド | 未確認 |
 | RTX 3060 での推論 | 未確認 |
