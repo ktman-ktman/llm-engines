@@ -31,7 +31,9 @@ for t in "$@"; do
     qwen4)     build qwen4 src/Strata/engine strata \
                  -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF \
                  -DSTRATA_GEOMETRY=q4_lite -DSTRATA_WINDOW_MAX_T=128 ;;
-    nemochonk) build nemochonk src/Strata/engine/src/nemochonk strata-nemochonk ;;
+    # GSQ-RCO の GGUF と .strata は ncx で動く。Strata の配布版と同じく strata-nemochonk の名前で置く
+    nemochonk) build nemochonk src/Strata/engine/src/nemochonk ncx
+               cp -f build/nemochonk/ncx build/nemochonk/strata-nemochonk ;;
     llama)     libcuda=$(find_libcuda)
                build llama src/llama.cpp llama-server \
                  -DGGML_CUDA=ON -DLLAMA_USE_PREBUILT_UI=OFF \
